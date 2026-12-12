@@ -2,83 +2,71 @@ import Container from "../commponents/Container"
 import Flex from "../commponents/Flex"
 import { Heading } from "../commponents/Heading"
 
+const SKILL_GROUPS = [
+  {
+    icon: "M",
+    title: "Frontend",
+    items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Framer Motion"],
+  },
+  {
+    icon: "M",
+    title: "Frontend",
+    items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Framer Motion"],
+  },
+  {
+    icon: "M",
+    title: "Frontend",
+    items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Framer Motion"],
+  },
+  {
+    icon: "M",
+    title: "Frontend",
+    items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Framer Motion"],
+  },
+]
 
 function Skills() {
   return (
-    <div className={"py-35 bg-[#0A0F1C]"}>
-     <Container>
-      <div className="">
-        <p className={"text-green-500 text-sm font-medium"}>// tech stack</p>
-        <Heading text={"Tools I use to ship"}/>
-        <p className={"text-[#94A3B8] text-lg font-normal"}>
-          A modern JavaScript stack, end to end — from the database to the browser.
-        </p>
-      </div>
-      <Flex className={"flex-wrap gap-13 mt-5"}>
-        <div className={"w-[48%] border bg-[#111827] p-8"}>
-                 <Flex className={"gap-5 items-center"}>
-                   <a className={" bg-black text-lg  text-white p-2 rounded-full "}>M</a>
-                  <h2 className={"text-2xl text-[#F1F5F9]  font-bold"}>Frontend</h2>
-                 </Flex>
-
-                  <div className="mt-10 gap-4 flex flex-wrap">
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>React</a>
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>Next.js</a>
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>TypeScript</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Redux Toolkit</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Tailwind CSS</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Framer Motion</a>
-                  </div>
+    <section id="skills" className="py-16 sm:py-20 lg:py-24 bg-[#0A0F1C] scroll-mt-24">
+      <Container>
+        <div>
+          <p className="text-[#22C55E] text-sm font-mono font-medium">// tech stack</p>
+          <Heading text={"Tools I use to ship"} />
+          <p className="text-[#94A3B8] text-sm sm:text-base font-normal max-w-xl">
+            A modern JavaScript stack, end to end — from the database to the browser.
+          </p>
         </div>
-        <div className={"w-[48%] border bg-[#111827] p-8"}>
-                 <Flex className={"gap-5 items-center"}>
-                   <a className={" bg-black text-lg  text-white p-2 rounded-full "}>M</a>
-                  <h2 className={"text-2xl text-[#F1F5F9]  font-bold"}>Frontend</h2>
-                 </Flex>
 
-                  <div className="mt-10 gap-4 flex flex-wrap">
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>React</a>
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>Next.js</a>
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>TypeScript</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Redux Toolkit</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Tailwind CSS</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Framer Motion</a>
-                  </div>
-        </div>
-        <div className={"w-[48%] border bg-[#111827] p-8"}>
-                 <Flex className={"gap-5 items-center"}>
-                   <a className={" bg-black text-lg  text-white p-2 rounded-full "}>M</a>
-                  <h2 className={"text-2xl text-[#F1F5F9]  font-bold"}>Frontend</h2>
-                 </Flex>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-10">
+          {SKILL_GROUPS.map((group, idx) => (
+            <div
+              key={idx}
+              className="w-full border border-[#1E293B] bg-[#111827] hover:border-[#243049] transition-colors p-6 sm:p-7 rounded-2xl flex flex-col justify-between"
+            >
+              <Flex className="gap-3.5 items-center">
+                <span className="bg-[#0A0F1C] border border-[#1E293B] text-sm font-semibold text-[#22C55E] w-9 h-9 flex items-center justify-center rounded-lg shrink-0">
+                  {group.icon}
+                </span>
+                <h3 className="text-lg sm:text-xl text-[#F1F5F9] font-bold">
+                  {group.title}
+                </h3>
+              </Flex>
 
-                  <div className="mt-10 gap-4 flex flex-wrap">
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>React</a>
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>Next.js</a>
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>TypeScript</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Redux Toolkit</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Tailwind CSS</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Framer Motion</a>
-                  </div>
+              <div className="mt-6 gap-2.5 flex flex-wrap">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="text-xs sm:text-sm bg-[#1A2235] border border-[#243049] rounded-lg text-[#E2E8F0] px-3.5 py-1.5 font-medium"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-        <div className={"w-[48%] border bg-[#111827] p-8"}>
-                 <Flex className={"gap-5 items-center"}>
-                   <a className={" bg-black text-lg  text-white p-2 rounded-full "}>M</a>
-                  <h2 className={"text-2xl text-[#F1F5F9]  font-bold"}>Frontend</h2>
-                 </Flex>
-
-                  <div className="mt-10 gap-4 flex flex-wrap">
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>React</a>
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>Next.js</a>
-                     <a className={" text-lg bg-[#243049] rounded-full text-white p-3 "}>TypeScript</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Redux Toolkit</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Tailwind CSS</a>
-                     <a className={" text-lg bg-[#243049]  rounded-full text-white p-3 "}>Framer Motion</a>
-                  </div>
-        </div>
-           
-      </Flex>
-     </Container>
-      </div>
+      </Container>
+    </section>
   )
 }
 

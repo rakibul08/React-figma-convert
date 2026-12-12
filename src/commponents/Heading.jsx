@@ -1,6 +1,10 @@
 
-export const Heading = ({text,className}) => {
+export const Heading = ({ text, className = "" }) => {
   return (
-    <h1 className={`text-5xl text-[#F1F5F9] my-5 font-bold ${className}`}>{text}</h1>
+    <h2
+      className={`text-3xl sm:text-4xl lg:text-[42px] text-[#F1F5F9] font-bold tracking-tight leading-tight mt-2 mb-3 ${className}`}
+    >
+      {text}
+    </h2>
   )
 }

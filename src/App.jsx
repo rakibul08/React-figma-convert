@@ -6,6 +6,8 @@ import About from "./pages/About";
 import Error from "./pages/Error";
 import Skills from "./pages/Skills";
 import Work from "./pages/Work";
+import Experience from "./loyouts/Experience";
+import Contact from "./loyouts/Contact";
 
 
 
@@ -18,6 +20,8 @@ function App() {
           <Route path="about" element={<About />} />
           <Route path="skills" element={<Skills />} />
           <Route path="work" element={<Work />} />
+          <Route path="Experience" element={<Experience />} />
+          <Route path="Contact" element={<Contact />} />
          
           <Route path="*" element={<Error />} />
         </Route>

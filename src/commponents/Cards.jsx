@@ -1,11 +1,16 @@
 
 
-const Cards = ({text,paragrap}) => {
+const Cards = ({ text, paragrap, className = "" }) => {
   return (
-    <div className={"bg-[#243049] p-3.5 shadow rounded w-[22%] border border-[#111827]" }>
-    <h1 className={"text-white text-4xl mb-4"}>{text}<span className={"text-green-400"}>+</span></h1>
-    <p className={"text-[#94A3B8] text-base"}>{paragrap}</p>
-</div>
+    <div
+      className={`bg-[#111827] p-5 sm:p-6 rounded-xl border border-[#1E293B] hover:border-[#243049] transition-colors w-full ${className}`}
+    >
+      <p className="text-[#F1F5F9] text-3xl sm:text-4xl mb-2 font-bold tracking-tight">
+        {text}
+        <span className="text-[#22C55E]">+</span>
+      </p>
+      <p className="text-[#94A3B8] text-sm font-normal">{paragrap}</p>
+    </div>
   )
 }
 
