@@ -25,13 +25,13 @@ const Contact = () => {
                   <span className="w-10 h-10 flex items-center justify-center rounded-lg text-[#22C55E] bg-[#0A0F1C]/80 border border-[#1E293B] shrink-0">
                     <Mail size={18} />
                   </span>
-                  <span>rakibul0001a@gmail.com</span>
+                  <span className="min-w-0">rakibul0001a@gmail.com</span>
                 </p>
                 <p className="flex gap-3.5 items-center text-sm sm:text-base font-medium text-[#F1F5F9]">
                   <span className="w-10 h-10 flex items-center justify-center rounded-lg text-[#22C55E] bg-[#0A0F1C]/80 border border-[#1E293B] shrink-0">
                     <MapPin size={18} />
                   </span>
-                  <span>Dhaka, Bangladesh · Open to remote,ON site</span>
+                  <span className="min-w-0">Dhaka, Bangladesh · Open to remote,ON site</span>
                 </p>
               </div>
             </div>

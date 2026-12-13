@@ -53,7 +53,7 @@ const Testimonials = () => {
                 <p className="w-10 h-10 flex items-center justify-center shrink-0 text-[#22C55E] text-xs font-bold bg-[#1A2235] border border-[#243049] rounded-full">
                   {item.initials}
                 </p>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[#F1F5F9] text-sm font-semibold">
                     {item.name}
                   </p>

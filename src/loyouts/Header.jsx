@@ -175,7 +175,7 @@ const Header = () => {
       {isMenuOpen && (
         <nav
           id="mobile-nav-menu"
-          className="lg:hidden bg-[#0A0F1C] border-t border-[#1E293B]"
+          className="lg:hidden bg-[#0A0F1C] border-t border-[#1E293B] max-h-[calc(100vh-4rem)] max-h-[calc(100dvh-4rem)] overflow-y-auto"
           aria-label="Mobile Navigation"
         >
           <Container>
