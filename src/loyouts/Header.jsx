@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { Menu, X } from "lucide-react"
 import Container from "../commponents/Container"
@@ -19,13 +19,49 @@ const NAV_ITEMS = [
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
+  const isClickScrollingRef = useRef(false)
+  const scrollLockTimerRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
+
+  const unlockScrollSpy = () => {
+    isClickScrollingRef.current = false
+    if (scrollLockTimerRef.current) {
+      clearTimeout(scrollLockTimerRef.current)
+      scrollLockTimerRef.current = null
+    }
+  }
+
+  const lockScrollSpy = () => {
+    isClickScrollingRef.current = true
+    if (scrollLockTimerRef.current) {
+      clearTimeout(scrollLockTimerRef.current)
+    }
+    scrollLockTimerRef.current = setTimeout(() => {
+      isClickScrollingRef.current = false
+      scrollLockTimerRef.current = null
+    }, 1000)
+  }
 
   useEffect(() => {
     if (location.pathname !== "/") return
 
     const handleScroll = () => {
+      if (isClickScrollingRef.current) return
+
+      if (window.scrollY <= 10) {
+        setActiveSection("home")
+        return
+      }
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        setActiveSection(NAV_ITEMS[NAV_ITEMS.length - 1].sectionId)
+        return
+      }
+
       const scrollPos = window.scrollY + 140
       let current = "home"
 
@@ -38,9 +74,17 @@ const Header = () => {
       setActiveSection(current)
     }
 
-    handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
+    window.addEventListener("scrollend", unlockScrollSpy, { passive: true })
+    window.addEventListener("wheel", unlockScrollSpy, { passive: true })
+    window.addEventListener("touchstart", unlockScrollSpy, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      window.removeEventListener("scrollend", unlockScrollSpy)
+      window.removeEventListener("wheel", unlockScrollSpy)
+      window.removeEventListener("touchstart", unlockScrollSpy)
+      unlockScrollSpy()
+    }
   }, [location.pathname])
 
   useEffect(() => {
@@ -54,13 +98,17 @@ const Header = () => {
   const handleNavClick = (e, sectionId) => {
     e.preventDefault()
     setIsMenuOpen(false)
+    setActiveSection(sectionId)
+    lockScrollSpy()
 
     if (location.pathname === "/") {
+      if (sectionId === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" })
+        return
+      }
       const el = document.getElementById(sectionId)
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" })
-        setActiveSection(sectionId)
-        window.history.replaceState(null, "", sectionId === "home" ? "/" : `/#${sectionId}`)
       }
     } else {
       navigate("/", { state: { scrollTo: sectionId } })
@@ -89,8 +137,10 @@ const Header = () => {
                     <a
                       href={`#${item.sectionId}`}
                       onClick={(e) => handleNavClick(e, item.sectionId)}
-                      className={`transition-colors duration-200 hover:text-[#F1F5F9] ${
-                        isActive ? "text-[#F1F5F9] font-semibold" : ""
+                      className={`inline-block pb-1 border-b-2 transition-colors duration-200 hover:text-[#F1F5F9] ${
+                        isActive
+                          ? "text-[#F1F5F9] font-semibold border-[#22C55E]"
+                          : "border-transparent"
                       }`}
                     >
                       {item.label}
@@ -141,7 +191,13 @@ const Header = () => {
                         isActive ? "text-[#F1F5F9] bg-[#111827] font-semibold" : ""
                       }`}
                     >
-                      {item.label}
+                      <span
+                        className={`inline-block pb-1 border-b-2 ${
+                          isActive ? "border-[#22C55E]" : "border-transparent"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
                     </a>
                   </li>
                 )

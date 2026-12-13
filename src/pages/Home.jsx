@@ -13,10 +13,14 @@ function Home() {
   const location = useLocation();
 
   useEffect(() => {
-    const targetId = location.state?.scrollTo || location.hash?.replace("#", "");
+    const targetId = location.state?.scrollTo;
     if (!targetId) return;
 
     const timer = setTimeout(() => {
+      if (targetId === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
       const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });

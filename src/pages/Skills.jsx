@@ -9,18 +9,18 @@ const SKILL_GROUPS = [
     items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Framer Motion"],
   },
   {
-    icon: "M",
-    title: "Frontend",
+    icon: "B",
+    title: "Backend",
     items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Framer Motion"],
   },
   {
-    icon: "M",
-    title: "Frontend",
+    icon: "D",
+    title: "Database",
     items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Framer Motion"],
   },
   {
-    icon: "M",
-    title: "Frontend",
+    icon: "T",
+    title: "DevOps & Tools",
     items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Framer Motion"],
   },
 ]

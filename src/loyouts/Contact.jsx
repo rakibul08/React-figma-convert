@@ -8,7 +8,7 @@ const Contact = () => {
   return (
     <section id="contact" className="py-16 sm:py-20 lg:py-24 bg-[#0A0F1C] scroll-mt-24">
       <Container>
-        <div className="bg-gradient-to-br from-[#111827] via-[#0F1E22] to-[#0D3324] border border-[#1E293B] rounded-3xl p-6 sm:p-10 lg:p-14">
+        <div className="bg-linear-to-r from-[#111827] via-[#0F1E22] to-[#0D3324] border border-[#1E293B] rounded-3xl p-6 sm:p-10 lg:p-14">
           <Flex className="flex-col lg:flex-row gap-10 lg:gap-12 items-start lg:items-center">
             <div className="w-full lg:w-1/2">
               <p className="text-[#22C55E] text-sm font-mono font-medium">// get in touch</p>
